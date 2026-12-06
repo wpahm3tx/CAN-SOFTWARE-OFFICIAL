@@ -5,22 +5,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#08080b">
-<meta name="description" content="CAN SOFTWARE Official - Interactive oyunlar, yapay zeka ve canlı yayın teknolojileri.">
+<meta name="description" content="CAN SOFTWARE OFFICIAL - 2019'dan bugüne yazılım, yapay zekâ, TikTok Interactive Oyunlar ve CAN SOCIAL Global Sosyal Medya Platformu.">
 
 <title>CAN SOFTWARE OFFICIAL | Geleceği Kodluyoruz</title>
 
-<link rel="icon" href="logo%20(2).png">
+<link rel="icon" type="image/png" href="logo%20(2).png">
 
 <style>
 
 :root {
     --red: #ff173d;
-    --dark: #08080b;
+    --bg: #08080b;
     --panel: #121217;
-    --white: #ffffff;
+    --text: #f5f5f7;
     --muted: #a0a0ad;
-    --border: #ffffff15;
-    --green: #35ed91;
+    --border: rgba(255,255,255,.10);
+    --green: #62dda1;
 }
 
 * {
@@ -31,13 +31,13 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 100px;
+    scroll-padding-top: 110px;
 }
 
 body {
-    background: var(--dark);
-    color: var(--white);
-    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
     line-height: 1.7;
     overflow-x: hidden;
 }
@@ -48,6 +48,7 @@ a {
 }
 
 img {
+    display: block;
     max-width: 100%;
     height: auto;
 }
@@ -57,14 +58,33 @@ button {
     cursor: pointer;
 }
 
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 5px;
+}
+
+::selection {
+    background: var(--red);
+    color: white;
+}
+
+::-webkit-scrollbar {
+    width: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--red);
+}
+
 .container {
-    width: 90%;
-    max-width: 1250px;
+    width: min(1280px, 90%);
     margin: auto;
 }
 
 .accent {
     color: var(--red);
+    text-shadow: 0 0 30px #ff173d30;
 }
 
 /* ÜST MENÜ */
@@ -75,9 +95,9 @@ header {
     left: 0;
     width: 100%;
     z-index: 1000;
-    background: rgba(8,8,11,.95);
-    backdrop-filter: blur(18px);
-    border-bottom: 1px solid #ff173d40;
+    background: rgba(8,8,11,.94);
+    backdrop-filter: blur(25px);
+    border-bottom: 1px solid var(--border);
 }
 
 .navbar {
@@ -91,37 +111,42 @@ header {
 .brand {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 13px;
+    flex-shrink: 0;
 }
 
-.brand img {
-    width: 65px;
-    height: 65px;
+.brand-logo {
+    width: 62px;
+    height: 62px;
     object-fit: contain;
+    border-radius: 8px;
 }
 
-.brand-text {
-    font-size: 20px;
-    font-weight: 900;
+.brand-name {
+    font-size: 18px;
+    font-weight: 850;
     letter-spacing: 1px;
+    line-height: 1.2;
 }
 
-.brand-text small {
+.brand-name small {
     display: block;
-    font-size: 10px;
+    font-size: 9px;
+    letter-spacing: 2px;
     color: var(--muted);
-    letter-spacing: 3px;
+    margin-top: 6px;
 }
 
 nav {
     display: flex;
-    gap: 20px;
     align-items: center;
+    gap: 19px;
 }
 
 nav a {
-    font-size: 13px;
-    font-weight: 600;
+    font-size: 12px;
+    font-weight: 650;
+    color: #c3c3ce;
     transition: .3s;
 }
 
@@ -129,179 +154,257 @@ nav a:hover {
     color: var(--red);
 }
 
+.nav-email {
+    padding: 9px 14px;
+    border: 1px solid #ff173d50;
+    border-radius: 7px;
+}
+
 .menu-btn {
     display: none;
     background: transparent;
-    border: none;
     color: white;
+    border: none;
     font-size: 28px;
 }
 
-/* ANA EKRAN */
+/* ANA SAYFA */
 
 .hero {
     min-height: 100vh;
+    padding: 150px 0 90px;
     display: flex;
     align-items: center;
-    padding: 140px 0 80px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     background:
         radial-gradient(
             ellipse at 80% 50%,
             #ff173d25,
             transparent 50%
         ),
-        linear-gradient(#ffffff04 1px, transparent 1px),
-        linear-gradient(90deg,#ffffff04 1px,transparent 1px);
-    background-size: auto, 55px 55px, 55px 55px;
+        linear-gradient(
+            #ffffff05 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            #ffffff05 1px,
+            transparent 1px
+        );
+    background-size: auto, 60px 60px, 60px 60px;
+    mask-image: linear-gradient(black 65%, transparent);
 }
 
-.hero-layout {
+.hero-layout,
+.about-layout,
+.game-panel {
     display: grid;
     grid-template-columns: 1.1fr .9fr;
-    gap: 50px;
+    gap: 55px;
     align-items: center;
 }
 
-.hero-label {
-    display: inline-block;
+.hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     padding: 8px 16px;
-    border: 1px solid #ff173d55;
-    background: #ff173d15;
-    color: var(--red);
+    border: 1px solid var(--border);
     border-radius: 30px;
-    font-size: 12px;
-    font-weight: 800;
+    background: #ffffff06;
+    font-size: 11px;
     letter-spacing: 2px;
-    margin-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 15px var(--red);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: .4; }
 }
 
 .hero h1 {
-    font-size: clamp(42px,6vw,85px);
-    line-height: 1.1;
+    font-size: clamp(45px,7vw,95px);
+    font-weight: 900;
+    line-height: 1.05;
     letter-spacing: -3px;
-    margin-bottom: 25px;
 }
 
 .hero p {
     color: var(--muted);
-    font-size: 18px;
-    max-width: 650px;
+    font-size: 17px;
+    max-width: 620px;
+    margin: 25px 0;
 }
-
-.hero-logo {
-    width: 100%;
-    max-width: 450px;
-    display: block;
-    margin: auto;
-    filter: drop-shadow(0 0 45px #ff173d55);
-    animation: floating 5s ease-in-out infinite;
-}
-
-@keyframes floating {
-    0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-15px); }
-}
-
-/* BUTONLAR */
 
 .buttons {
     display: flex;
-    gap: 15px;
     flex-wrap: wrap;
+    gap: 12px;
     margin-top: 25px;
 }
 
 .btn {
     display: inline-flex;
-    justify-content: center;
     align-items: center;
-    gap: 10px;
-    padding: 14px 25px;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border: 1px solid var(--border);
     border-radius: 8px;
-    border: 1px solid #ffffff30;
     font-size: 14px;
     font-weight: 700;
+    color: white;
+    background: #ffffff06;
     transition: .3s;
-    background: #ffffff08;
+}
+
+.btn-primary {
+    background: var(--red);
+    border-color: var(--red);
+    box-shadow: 0 0 25px #ff173d25;
 }
 
 .btn:hover {
     transform: translateY(-3px);
     border-color: var(--red);
+    box-shadow: 0 0 25px #ff173d20;
 }
 
-.btn-primary {
-    background: linear-gradient(135deg,#ff173d,#b40022);
-    border-color: #ff173d;
-    box-shadow: 0 0 25px #ff173d30;
+.btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
 }
 
-.btn-primary:hover {
-    box-shadow: 0 0 35px #ff173d70;
+.hero-visual {
+    position: relative;
+    min-height: 470px;
+    display: grid;
+    place-items: center;
 }
 
-.btn-download {
-    background: linear-gradient(135deg,#ff173d,#9b001a);
-    border-color: var(--red);
-    font-size: 17px;
-    padding: 18px 30px;
-    box-shadow: 0 0 25px #ff173d55;
+.hero-logo {
+    width: 85%;
+    max-width: 440px;
+    border-radius: 18px;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 0 30px #ff173d40);
+    animation: floatLogo 5s ease-in-out infinite;
+}
+
+@keyframes floatLogo {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.orbit {
+    position: absolute;
+    width: 100%;
+    max-width: 510px;
+    aspect-ratio: 1;
+    border: 1px solid #ff173d30;
+    border-radius: 50%;
+    animation: rotate 25s linear infinite;
+}
+
+.orbit::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -5px;
+    width: 10px;
+    height: 10px;
+    background: var(--red);
+    border-radius: 50%;
+    box-shadow: 0 0 20px var(--red);
+}
+
+.orbit.second {
+    width: 92%;
+    border-style: dashed;
+    animation-direction: reverse;
+    animation-duration: 18s;
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
 }
 
 /* TEKNOLOJİ ŞERİDİ */
 
 .strip {
-    background: #101015;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
+    border-block: 1px solid var(--border);
+    background: #ffffff03;
 }
 
 .strip-grid {
     display: grid;
-    grid-template-columns: repeat(4,1fr);
+    grid-template-columns: repeat(5,1fr);
 }
 
 .strip-item {
-    padding: 25px 10px;
+    padding: 26px 10px;
     text-align: center;
     border-right: 1px solid var(--border);
 }
 
+.strip-item:last-child {
+    border-right: none;
+}
+
 .strip-item strong {
-    color: var(--red);
-    font-size: 22px;
-    letter-spacing: 2px;
+    display: block;
+    font-size: 17px;
+    letter-spacing: 1px;
 }
 
 .strip-item small {
-    display: block;
     color: var(--muted);
+    font-size: 12px;
 }
 
-/* GENEL BÖLÜMLER */
+/* GENEL TASARIM */
 
 section {
     padding: 90px 0;
-    border-bottom: 1px solid var(--border);
-}
-
-.section-head {
-    margin-bottom: 35px;
 }
 
 .eyebrow {
     color: var(--red);
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 2.5px;
     text-transform: uppercase;
-    margin-bottom: 12px;
+}
+
+.section-head {
+    max-width: 850px;
+    margin-bottom: 35px;
 }
 
 .section-head h2 {
-    font-size: clamp(29px,4vw,48px);
+    font-size: clamp(30px,4.5vw,50px);
     line-height: 1.2;
-    margin-bottom: 15px;
+    letter-spacing: -1.5px;
+    margin: 12px 0 18px;
 }
 
 .section-head p {
@@ -311,131 +414,206 @@ section {
 .grid {
     display: grid;
     grid-template-columns: repeat(3,minmax(0,1fr));
-    gap: 20px;
+    gap: 22px;
 }
 
 .card {
-    background: linear-gradient(145deg,#17171d,#101014);
+    min-width: 0;
+    background: linear-gradient(145deg,#16161c,#0d0d12);
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 15px;
     padding: 28px;
     transition: .3s;
 }
 
 .card:hover {
-    border-color: #ff173d80;
-    transform: translateY(-5px);
-    box-shadow: 0 0 30px #ff173d10;
+    border-color: #ff173d65;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 40px #ff173d10;
 }
 
 .card h3 {
-    margin-bottom: 10px;
-    font-size: 22px;
+    font-size: 21px;
+    margin-bottom: 12px;
 }
 
 .card p {
     color: var(--muted);
-    font-size: 15px;
-}
-
-.card-icon {
-    font-size: 34px;
-    color: var(--red);
-    margin-bottom: 15px;
+    font-size: 14px;
 }
 
 .card .btn {
-    margin-top: 20px;
+    margin-top: 22px;
+}
+
+.card-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 10px;
+    background: #ff173d10;
+    border: 1px solid #ff173d30;
+    color: var(--red);
+    font-size: 25px;
+    margin-bottom: 20px;
 }
 
 .tags {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 20px;
+    margin-top: 18px;
 }
 
 .tags span {
-    background: #ffffff08;
     border: 1px solid var(--border);
-    padding: 6px 12px;
+    background: #ffffff05;
+    padding: 5px 10px;
     border-radius: 5px;
-    color: #ddd;
-    font-size: 12px;
+    color: #c7c7d0;
+    font-size: 11px;
+}
+
+.status {
+    display: inline-block;
+    border: 1px solid #ff173d30;
+    background: #ff173d12;
+    color: #ff8296;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 11px;
+    margin-bottom: 18px;
 }
 
 /* HAKKIMIZDA */
 
-.about-layout {
-    display: grid;
-    grid-template-columns: 1.1fr .9fr;
-    gap: 40px;
-    align-items: center;
-}
-
 .about-text p {
-    color: #bdbdc8;
-    margin-bottom: 16px;
-}
-
-.about-logo {
-    display: block;
-    width: 320px;
-    margin: auto;
-    filter: drop-shadow(0 0 30px #ff173d30);
-}
-
-.history-grid {
-    display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap: 12px;
-    margin-top: 20px;
-}
-
-.history-item {
-    border: 1px solid var(--border);
-    background: var(--panel);
-    padding: 18px;
-    text-align: center;
-    border-radius: 10px;
-}
-
-.history-item strong {
-    display: block;
-    font-size: 24px;
-    color: var(--red);
-}
-
-.history-item small {
     color: var(--muted);
+    margin-bottom: 18px;
 }
 
-.mission-grid {
-    display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap: 20px;
-    margin-top: 35px;
-}
-
-/* OYUNLAR */
-
-.game-panel {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 35px;
-    background:
-        radial-gradient(ellipse at right,#ff173d20,transparent 65%),
-        var(--panel);
-    padding: 40px;
-    border: 1px solid #ff173d45;
+.about-logo-box {
+    padding: 25px;
+    border: 1px solid #ff173d30;
+    background: radial-gradient(circle,#ff173d15,#101014);
     border-radius: 20px;
 }
 
+.about-logo {
+    width: 100%;
+    max-width: 330px;
+    margin: auto;
+    border-radius: 12px;
+}
+
+.history-grid,
+.mission-vision {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.history-card {
+    min-height: 130px;
+    padding: 16px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: #151218;
+    border: 1px solid #ff173d40;
+    border-radius: 14px;
+    transition: .3s;
+}
+
+.history-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--red);
+}
+
+.history-card strong {
+    color: var(--red);
+    font-size: clamp(23px,3vw,32px);
+    font-weight: 900;
+}
+
+.history-card span {
+    color: #d5d5df;
+    font-size: 13px;
+}
+
+.history-flag {
+    display: block;
+    width: 55px;
+    height: 36px;
+    margin: 8px auto 12px;
+    border-radius: 4px;
+}
+
+.mission-box {
+    padding: 28px;
+    background: linear-gradient(145deg,#17171d,#101014);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--red);
+    border-radius: 12px;
+}
+
+.mission-box h3 {
+    color: var(--red);
+    font-size: 23px;
+    margin: 8px 0 12px;
+}
+
+.mission-box p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.history-slogan {
+    margin-top: 30px;
+    text-align: center;
+    background: #ff173d08;
+    border: 1px solid #ff173d30;
+    border-radius: 12px;
+    padding: 28px;
+}
+
+.history-slogan h3 {
+    font-size: clamp(19px,3vw,27px);
+}
+
+.history-slogan p {
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-top: 10px;
+}
+
+/* INTERACTIVE OYUNLAR */
+
+.game-panel {
+    padding: 45px;
+    gap: 35px;
+    background:
+        radial-gradient(
+            ellipse at right,
+            #ff173d20,
+            transparent 60%
+        ),
+        linear-gradient(135deg,#17171d,#09090d);
+    border: 1px solid #ff173d40;
+    border-radius: 22px;
+}
+
 .game-panel h3 {
-    font-size: clamp(32px,5vw,58px);
+    font-size: clamp(30px,4.5vw,60px);
     line-height: 1.1;
-    margin-bottom: 20px;
+    margin: 18px 0;
 }
 
 .game-panel p {
@@ -444,294 +622,396 @@ section {
 
 .games-logo {
     width: 100%;
-    max-width: 450px;
-    margin: auto;
     border-radius: 15px;
+    filter: drop-shadow(0 0 25px #ff173d35);
 }
 
-/* TIKTOK RUN */
+.game-grid {
+    margin-top: 22px;
+}
 
-.run-panel {
-    border: 1px solid #ff173d60;
-    background: #101014;
-    border-radius: 20px;
+.number {
+    color: var(--red);
+    font: 12px Consolas, monospace;
+    letter-spacing: 1px;
+    margin-bottom: 17px;
+}
+
+/* TIKTOK RUN TÜRKİYE */
+
+.run-section {
+    padding-top: 10px;
+}
+
+.run-shell {
+    border: 1px solid #ff173d45;
+    border-radius: 22px;
     overflow: hidden;
-    box-shadow: 0 0 50px #ff173d12;
+    background: linear-gradient(
+        150deg,
+        #1d1118,
+        #0d0d12 50%
+    );
 }
 
-.run-header {
-    padding: 45px;
-    background:
-        radial-gradient(ellipse at top right,#ff173d30,transparent 60%),
-        #131318;
+.run-head {
+    padding: 42px;
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 30px;
+    align-items: center;
 }
 
-.version {
-    display: inline-block;
-    color: var(--green);
-    background: #35ed9110;
-    border: 1px solid #35ed9140;
-    padding: 7px 14px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: bold;
-    margin-bottom: 18px;
+.run-head h2 {
+    font-size: clamp(32px,5vw,64px);
+    line-height: 1.08;
+    margin: 14px 0 18px;
+    letter-spacing: -1px;
 }
 
-.run-header h2 {
-    font-size: clamp(30px,5vw,55px);
-    line-height: 1.15;
-    margin-bottom: 20px;
-}
-
-.run-header p {
-    color: #bdbdc8;
-    max-width: 850px;
-}
-
-.download-info {
+.run-head p {
     color: var(--muted);
-    font-size: 13px;
-    margin-top: 12px;
+}
+
+.goal-card {
+    padding: 30px;
+    background: radial-gradient(
+        ellipse at top,
+        #ff173d1a,
+        transparent 75%
+    ), #0b0b0f;
+    border: 1px solid #ff173d35;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.goal-card strong {
+    display: block;
+    font-size: clamp(40px,6vw,76px);
+    line-height: 1.2;
+    color: var(--red);
+    font-weight: 900;
+}
+
+.goal-card b {
+    font-size: 18px;
+}
+
+.goal-card p {
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+.download-note {
+    font-size: 12px;
+    margin-top: 10px;
+    color: var(--muted);
 }
 
 .run-content {
-    padding: 35px;
+    padding: 0 42px 42px;
 }
 
-.run-content h3 {
-    font-size: 27px;
-    margin-bottom: 20px;
+.subhead {
+    font-size: clamp(23px,3.2vw,32px);
+    margin: 34px 0 15px;
 }
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 15px;
-    margin-bottom: 35px;
-}
-
-.stat {
-    background: #09090d;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    text-align: center;
-    padding: 22px 10px;
-}
-
-.stat strong {
-    display: block;
-    color: var(--red);
-    font-size: 28px;
-}
-
-.stat small {
-    color: var(--muted);
-}
-
-/* HEDİYE GÖRSELİ */
-
-.gift-poster {
-    border: 1px solid #ff173d45;
-    background: #08080b;
-    border-radius: 16px;
-    padding: 15px;
-    text-align: center;
-    margin-bottom: 35px;
-}
-
-.gift-poster img {
-    display: block;
-    width: 100%;
-    max-width: 1050px;
-    margin: auto;
-    border-radius: 10px;
-    cursor: zoom-in;
-}
-
-.gift-poster .buttons {
-    justify-content: center;
-}
-
-.gift-poster p {
-    color: var(--muted);
-    font-size: 13px;
-    margin-top: 12px;
-}
-
-/* HEDİYE TABLOSU */
 
 .gift-grid {
     display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap: 20px;
-    margin-bottom: 35px;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 14px;
 }
 
 .gift-box {
-    background: #0b0b10;
     border: 1px solid var(--border);
     border-radius: 12px;
-    overflow: hidden;
+    padding: 18px;
+    background: #ffffff03;
 }
 
-.gift-title {
-    padding: 15px 20px;
-    font-weight: bold;
-    background: #ffffff07;
-    border-bottom: 1px solid var(--border);
+.gift-box h4 {
+    font-size: 16px;
+    margin-bottom: 10px;
 }
 
 .gift-row {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 15px;
-    padding: 16px 20px;
-    border-bottom: 1px solid var(--border);
-    font-size: 15px;
-}
-
-.gift-row:last-child {
-    border-bottom: none;
-}
-
-.positive {
-    color: var(--green);
-}
-
-.negative {
-    color: #ff405e;
-}
-
-.special {
-    color: #ffd166;
-}
-
-/* ÖZELLİKLER */
-
-.features {
-    display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap: 12px;
-    margin-bottom: 35px;
-}
-
-.feature {
-    background: #ffffff04;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 15px;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 0;
+    border-top: 1px solid var(--border);
     font-size: 14px;
 }
 
-.feature::before {
+.gift-row b {
+    white-space: nowrap;
+}
+
+.positive { color: var(--green); }
+.negative { color: #ff758a; }
+.neutral { color: #f6c96e; }
+
+.gift-image {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #08080b;
+    padding: 12px;
+}
+
+.gift-image img {
+    width: 100%;
+    max-height: 600px;
+    object-fit: contain;
+    margin: auto;
+}
+
+.gift-image figcaption {
+    color: var(--muted);
+    font-size: 12px;
+    padding: 12px 5px 3px;
+}
+
+.feature-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+}
+
+.feature-list li {
+    padding: 12px 14px;
+    background: #ffffff04;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.feature-list li::before {
     content: "✓";
-    color: var(--green);
-    margin-right: 10px;
+    color: var(--red);
+    margin-right: 9px;
     font-weight: bold;
 }
 
-.install {
-    background: #0a0a0e;
+.steps {
+    counter-reset: step;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+}
+
+.steps li {
+    counter-increment: step;
     border: 1px solid var(--border);
-    padding: 25px;
-    border-radius: 12px;
+    border-radius: 9px;
+    padding: 13px;
+    display: flex;
+    gap: 12px;
+    color: #c7c7d0;
+    font-size: 14px;
 }
 
-.install ol {
-    padding-left: 22px;
-}
-
-.install li {
-    padding: 8px 0;
-    color: #c6c6d0;
+.steps li::before {
+    content: counter(step,decimal-leading-zero);
+    color: var(--red);
+    font-weight: 800;
 }
 
 .notice {
-    padding: 15px;
     border-left: 3px solid var(--red);
-    background: #ff173d0a;
-    color: var(--muted);
-    margin-top: 20px;
+    background: #ff173d0b;
+    padding: 14px 16px;
+    border-radius: 6px;
+    margin-top: 18px;
+    color: #c7c7d0;
     font-size: 13px;
 }
 
 .run-end {
-    padding: 30px;
     text-align: center;
     border-top: 1px solid var(--border);
-    background: #0b0b10;
+    padding: 25px 20px;
+    color: #ddd;
+    font-weight: 700;
 }
 
-/* GÖRSEL BÜYÜTME */
-
-.lightbox {
-    position: fixed;
-    inset: 0;
-    z-index: 3000;
-    background: #000000ed;
-    display: none;
-    justify-content: center;
-    align-items: center;
-    padding: 25px;
-}
-
-.lightbox.active {
-    display: flex;
-}
-
-.lightbox img {
-    max-width: 95%;
-    max-height: 90vh;
-    object-fit: contain;
-}
-
-.lightbox-close {
-    position: absolute;
-    right: 25px;
-    top: 15px;
-    background: transparent;
-    border: none;
-    color: white;
-    font-size: 40px;
-}
-
-/* YAZILIMLAR */
+/* PROJE KARTLARI */
 
 .software-grid {
-    grid-template-columns: repeat(2,1fr);
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    align-items: stretch;
 }
 
-.status {
+.software-grid .card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.software-grid .card .tags {
+    margin-bottom: 24px;
+}
+
+.software-grid .card .project-buttons {
+    margin-top: auto;
+    width: 100%;
+    display: grid;
+    gap: 10px;
+}
+
+.project-buttons .btn {
+    margin: 0;
+    width: 100%;
+}
+
+.can-social-card {
+    border-color: #ff173d60;
+    background: radial-gradient(
+        ellipse at top right,
+        #ff173d20,
+        transparent 70%
+    ), linear-gradient(145deg,#201119,#0d0d12);
+}
+
+.can-social-card h3 {
+    font-size: 28px;
+}
+
+/* CAN SOCIAL DETAYLI TANITIM */
+
+.can-social-panel {
+    margin-top: 40px;
+    padding: 45px;
+    border: 1px solid #ff173d50;
+    border-radius: 22px;
+    background:
+        radial-gradient(
+            ellipse at top right,
+            #ff173d20,
+            transparent 55%
+        ),
+        linear-gradient(145deg,#181219,#0b0b10);
+}
+
+.can-social-title {
+    font-size: clamp(40px,7vw,80px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin: 20px 0;
+    letter-spacing: -2px;
+}
+
+.can-social-description {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 950px;
+    margin: 20px 0;
+}
+
+.can-social-subtitle {
+    font-size: 27px;
+    margin: 40px 0 20px;
+}
+
+.can-social-features {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 15px;
+}
+
+.can-social-feature {
+    padding: 22px;
+    background: #ffffff04;
+    border: 1px solid #ffffff15;
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.can-social-feature:hover {
+    border-color: var(--red);
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px #ff173d20;
+}
+
+.feature-icon {
+    display: block;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.can-social-feature h4 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.can-social-feature p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.can-social-info {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.can-social-info-box {
+    padding: 20px;
+    text-align: center;
+    background: #ff173d08;
+    border: 1px solid #ff173d30;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+.can-social-info-box small {
+    display: block;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+.can-social-info-box strong {
     color: var(--red);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
+    font-size: 15px;
+}
+
+.can-social-slogan {
+    margin-top: 35px;
+    padding: 30px 15px 5px;
+    text-align: center;
+    border-top: 1px solid #ff173d30;
+}
+
+.can-social-slogan h3 {
+    font-size: clamp(22px,4vw,35px);
+}
+
+.can-social-slogan p {
+    color: var(--red);
+    margin: 12px 0 25px;
 }
 
 /* GELİŞTİRME MERKEZİ */
 
 .roadmap {
-    display: grid;
-    gap: 15px;
+    border-top: 1px solid var(--border);
 }
 
 .roadmap-row {
     display: grid;
-    grid-template-columns: 50px 1fr 1.5fr;
-    gap: 20px;
+    grid-template-columns: 55px 1fr 1.2fr;
     align-items: center;
-    padding: 25px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
+    gap: 20px;
+    padding: 25px 10px;
+    border-bottom: 1px solid var(--border);
 }
 
 .roadmap-row strong {
     color: var(--red);
-    font-size: 24px;
+    font-family: Consolas, monospace;
 }
 
 .roadmap-row p {
@@ -744,36 +1024,35 @@ section {
 .founder {
     display: flex;
     align-items: center;
-    gap: 35px;
-    background: var(--panel);
-    border: 1px solid var(--border);
+    gap: 30px;
     padding: 35px;
-    border-radius: 20px;
+    background: linear-gradient(135deg,#1c1219,#101014);
+    border: 1px solid #ff173d30;
+    border-radius: 18px;
 }
 
 .founder-avatar {
-    width: 140px;
-    height: 140px;
+    width: 110px;
+    height: 110px;
     flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #ff173d10;
-    border: 2px solid var(--red);
-    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #ff173d12;
+    border: 1px solid #ff173d50;
+    border-radius: 20px;
     color: var(--red);
-    font-size: 50px;
+    font-size: 36px;
     font-weight: 900;
-    box-shadow: 0 0 25px #ff173d30;
 }
 
 .founder h3 {
     font-size: 30px;
-    margin-bottom: 12px;
+    margin: 5px 0;
 }
 
 .founder p {
     color: var(--muted);
+    margin-top: 12px;
 }
 
 /* SOSYAL MEDYA */
@@ -782,46 +1061,55 @@ section {
     display: block;
 }
 
-.social-card p {
+.address {
     overflow-wrap: anywhere;
 }
 
-.social-link {
-    display: block;
+.arrow {
+    display: inline-block;
     color: var(--red);
-    margin-top: 15px;
-    font-weight: bold;
+    margin-top: 18px;
+    font-size: 13px;
+    font-weight: 700;
 }
 
-/* ALT BÖLÜM */
+/* FOOTER */
 
 footer {
-    background: #050507;
-    padding: 50px 0 25px;
+    background: #0b0b0f;
+    border-top: 1px solid var(--border);
+    padding: 45px 0 25px;
 }
 
-.footer-grid {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr;
-    gap: 30px;
+.footer-top,
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
 }
 
-.footer-grid p {
+.footer-top {
+    padding-bottom: 30px;
+}
+
+.footer-description {
     color: var(--muted);
-    font-size: 14px;
-    margin-top: 15px;
+    font-size: 13px;
+    max-width: 350px;
+    margin-top: 18px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    color: var(--muted);
+    font-size: 13px;
 }
 
 .footer-links strong {
-    display: block;
-    margin-bottom: 15px;
-}
-
-.footer-links a {
-    display: block;
-    color: var(--muted);
-    font-size: 13px;
-    margin-bottom: 10px;
+    color: white;
 }
 
 .footer-links a:hover {
@@ -829,20 +1117,15 @@ footer {
 }
 
 .footer-bottom {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 15px;
     border-top: 1px solid var(--border);
-    padding-top: 25px;
-    margin-top: 35px;
+    padding-top: 22px;
     color: var(--muted);
     font-size: 12px;
 }
 
 .fineprint {
-    font-size: 11px;
-    color: #888;
+    font-size: 12px;
+    color: var(--muted);
     margin-top: 15px;
 }
 
@@ -855,24 +1138,24 @@ footer {
     width: 0;
     height: 3px;
     background: var(--red);
-    box-shadow: 0 0 12px var(--red);
     z-index: 2000;
+    box-shadow: 0 0 15px var(--red);
 }
 
 .js .reveal {
     opacity: 0;
-    transform: translateY(25px);
-    transition: opacity .7s, transform .7s;
+    transform: translateY(18px);
+    transition: opacity .55s, transform .55s;
 }
 
 .js .reveal.visible {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
 }
 
-/* MOBİL UYUMLULUK */
+/* TABLET UYUMLULUK */
 
-@media(max-width:1050px) {
+@media(max-width: 1150px) {
 
     .menu-btn {
         display: block;
@@ -883,66 +1166,100 @@ footer {
         position: absolute;
         top: 100%;
         left: 0;
-        width: 100%;
-        padding: 25px 5%;
-        background: #101014;
+        right: 0;
+        padding: 22px 5%;
+        background: #111116;
         flex-direction: column;
         align-items: stretch;
-        border-bottom: 1px solid var(--red);
+        border-bottom: 1px solid var(--border);
+        max-height: 80vh;
+        overflow-y: auto;
     }
 
-    nav.active {
+    nav.open {
         display: flex;
     }
 
     .hero-layout,
     .about-layout,
-    .game-panel {
+    .game-panel,
+    .run-head {
         grid-template-columns: 1fr;
     }
 
+    .hero-visual {
+        min-height: 350px;
+    }
+
     .hero-logo {
-        max-width: 330px;
+        max-width: 350px;
     }
 
-    .grid {
-        grid-template-columns: repeat(2,1fr);
+    .orbit {
+        max-width: 410px;
     }
 
-    .footer-grid {
-        grid-template-columns: repeat(2,1fr);
+    .games-logo {
+        max-width: 550px;
+        margin: auto;
+    }
+
+    .grid,
+    .software-grid,
+    .can-social-features,
+    .can-social-info {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    section {
+        padding: 65px 0;
+    }
+
+    .run-section {
+        padding-top: 0;
     }
 }
 
-@media(max-width:600px) {
+/* TELEFON UYUMLULUK */
 
-    section {
-        padding: 55px 0;
+@media(max-width: 600px) {
+
+    .brand-name {
+        font-size: 15px;
     }
 
-    .brand img {
+    .brand-logo {
         width: 48px;
         height: 48px;
     }
 
-    .brand-text {
-        font-size: 15px;
+    .hero {
+        padding-top: 125px;
     }
 
     .hero h1 {
-        font-size: 43px;
+        font-size: clamp(36px,10vw,47px);
         letter-spacing: -2px;
     }
 
-    .hero p {
-        font-size: 15px;
+    .hero-logo {
+        max-width: 270px;
+    }
+
+    .hero-visual {
+        min-height: 300px;
+    }
+
+    .orbit {
+        max-width: 320px;
     }
 
     .grid,
-    .gift-grid,
-    .features,
     .software-grid,
-    .mission-grid {
+    .mission-vision,
+    .gift-grid,
+    .feature-list,
+    .can-social-features {
         grid-template-columns: 1fr;
     }
 
@@ -950,50 +1267,63 @@ footer {
         grid-template-columns: repeat(2,1fr);
     }
 
+    .strip-item {
+        border-bottom: 1px solid var(--border);
+    }
+
+    .strip-item:last-child {
+        grid-column: 1 / -1;
+    }
+
     .game-panel,
-    .run-header,
+    .run-head {
+        padding: 24px 20px;
+    }
+
     .run-content {
-        padding: 22px;
-    }
-
-    .gift-row {
-        padding: 14px;
-        font-size: 13px;
-    }
-
-    .stat strong {
-        font-size: 20px;
-    }
-
-    .stat small {
-        font-size: 11px;
-    }
-
-    .founder {
-        flex-direction: column;
-        text-align: center;
+        padding: 0 20px 25px;
     }
 
     .roadmap-row {
-        grid-template-columns: 35px 1fr;
+        grid-template-columns: 30px 1fr;
+        gap: 12px;
     }
 
     .roadmap-row p {
         grid-column: 2;
     }
 
-    .btn-download {
-        width: 100%;
-        font-size: 15px;
+    .founder {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px;
+    }
+
+    .gift-row {
+        font-size: 13px;
+    }
+
+    .gift-row b {
+        white-space: normal;
+        text-align: right;
+    }
+
+    .can-social-panel {
+        padding: 25px 18px;
+    }
+
+    .can-social-info-box {
+        padding: 15px 8px;
     }
 }
 
-@media(prefers-reduced-motion:reduce) {
+@media(prefers-reduced-motion: reduce) {
+
     html {
         scroll-behavior: auto;
     }
 
-    * {
+    *,*::before,*::after {
         animation: none !important;
         transition: none !important;
     }
@@ -1009,40 +1339,72 @@ footer {
 
 <body>
 
-<div id="progress"></div>
+<div id="progress" aria-hidden="true"></div>
 
 <!-- ÜST MENÜ -->
 
 <header>
+
     <div class="container navbar">
 
         <a href="#home" class="brand">
-            <img src="logo%20(2).png" alt="CAN SOFTWARE">
-            <div class="brand-text">
+
+            <img
+                src="logo%20(2).png"
+                class="brand-logo"
+                alt="CAN SOFTWARE Logo">
+
+            <div class="brand-name">
+
                 CAN SOFTWARE
-                <small>OFFICIAL WEBSITE</small>
+
+                <small>TECHNOLOGY &amp; GAMES</small>
+
             </div>
+
         </a>
 
         <button
             class="menu-btn"
             id="menuBtn"
-            aria-label="Menüyü aç"
-            aria-expanded="false"
+            aria-label="Menüyü aç veya kapat"
             aria-controls="nav"
-        >☰</button>
+            aria-expanded="false">
+
+            ☰
+
+        </button>
 
         <nav id="nav">
+
             <a href="#home">Ana Sayfa</a>
+
             <a href="#about">Hakkımızda</a>
-            <a href="#games">Oyunlar</a>
+
+            <a href="#games">Interactive Oyunlar</a>
+
             <a href="#tiktok-run">TIKTOK RUN</a>
-            <a href="#software">Yazılımlar</a>
+
+            <a href="#software">Projelerimiz</a>
+
+            <a href="#can-social">CAN SOCIAL</a>
+
             <a href="#development">Geliştirme</a>
-            <a href="#social">İletişim</a>
+
+            <a href="#social">Sosyal Medya</a>
+
+            <a
+                class="nav-email"
+                href="mailto:ahmet.utku.can1@gmail.com">
+
+                E-posta ↗
+
+            </a>
+
         </nav>
 
     </div>
+
 </header>
 
 <main>
@@ -1050,52 +1412,80 @@ footer {
 <!-- ANA SAYFA -->
 
 <div class="hero" id="home">
+
     <div class="container hero-layout">
 
         <div>
 
-            <div class="hero-label">
-                ● 2019'DAN BUGÜNE TEKNOLOJİ
+            <div class="hero-tag">
+
+                <span class="dot"></span>
+
+                2019'DAN BUGÜNE TEKNOLOJİ
+
             </div>
 
             <h1>
+
                 Geleceği<br>
+
                 <span class="accent">Kodluyoruz.</span>
+
             </h1>
 
             <p>
-                2019 yılında Bulgaristan'da başlayan teknoloji
-                yolculuğumuz, bugün CAN SOFTWARE markasıyla
-                Türkiye'den dünyaya uzanıyor.
+
+                2019 yılında Bulgaristan'da başlayan
+                teknoloji yolculuğumuz, bugün CAN SOFTWARE
+                markasıyla Türkiye'den dünyaya uzanıyor.
+
                 İnteraktif oyunlar, yapay zekâ sistemleri,
-                canlı yayın teknolojileri ve yeni nesil
-                yazılım çözümleri geliştiriyoruz.
+                sosyal medya platformları, canlı yayın
+                teknolojileri ve yeni nesil yazılım
+                çözümleri geliştiriyoruz.
+
             </p>
 
             <div class="buttons">
-                <a href="#games" class="btn btn-primary">
+
+                <a href="#software" class="btn btn-primary">
+
                     Projelerimizi Keşfet →
+
                 </a>
 
-                <a href="#tiktok-run" class="btn">
-                    🎮 TIKTOK RUN İndir
+                <a href="#about" class="btn">
+
+                    Hikâyemizi Keşfet
+
                 </a>
+
             </div>
 
         </div>
 
-        <div>
+        <div class="hero-visual">
+
+            <div class="orbit" aria-hidden="true"></div>
+
+            <div class="orbit second"
+                 aria-hidden="true"></div>
+
             <img
                 src="logo%20(2).png"
                 class="hero-logo"
-                alt="CAN SOFTWARE Kurumsal Logo"
-            >
+                alt="CAN SOFTWARE Türk kurt logosu">
+
         </div>
 
     </div>
+
 </div>
 
+<!-- TEKNOLOJİ ŞERİDİ -->
+
 <div class="strip">
+
     <div class="container strip-grid">
 
         <div class="strip-item">
@@ -1110,7 +1500,7 @@ footer {
 
         <div class="strip-item">
             <strong>AI</strong>
-            <small>Yapay Zekâ</small>
+            <small>Yapay Zekâ Sistemleri</small>
         </div>
 
         <div class="strip-item">
@@ -1118,12 +1508,19 @@ footer {
             <small>Canlı Yayın Teknolojileri</small>
         </div>
 
+        <div class="strip-item">
+            <strong>SOCIAL</strong>
+            <small>Sosyal Medya Teknolojileri</small>
+        </div>
+
     </div>
+
 </div>
 
 <!-- HAKKIMIZDA -->
 
 <section id="about" class="reveal">
+
     <div class="container">
 
         <div class="about-layout">
@@ -1137,105 +1534,236 @@ footer {
                     </div>
 
                     <h2>
+
                         2019'dan Bugüne Uzanan
                         Teknoloji Yolculuğu.
+
                     </h2>
 
                 </div>
 
                 <p>
-                    CAN SOFTWARE'in temelleri, kurucumuz
-                    Ahmet Utku Can'ın 2019 yılında Bulgaristan'da
-                    başladığı yazılım ve teknoloji çalışmalarıyla
-                    atılmıştır.
+
+                    CAN SOFTWARE'in temelleri,
+                    kurucumuz Ahmet Utku Can'ın
+                    2019 yılında Bulgaristan'da
+                    başladığı yazılım ve teknoloji
+                    çalışmalarıyla atılmıştır.
+
                 </p>
 
                 <p>
+
                     Bulgaristan'da başlayan bu yolculuk,
-                    yıllar içerisinde gelişen teknik bilgi
-                    birikimi ve yenilikçi vizyonla bugünkü
-                    CAN SOFTWARE markasına dönüşmüştür.
+                    yıllar içerisinde gelişen teknik
+                    bilgi birikimi, deneyim ve yenilikçi
+                    vizyonla bugünkü CAN SOFTWARE
+                    markasına dönüşmüştür.
+
                 </p>
 
                 <p>
-                    Teknolojiyi yalnızca bir araç olarak değil,
-                    geleceği şekillendiren güçlü bir değer
-                    olarak görüyoruz.
+
+                    Teknolojiyi yalnızca bir araç olarak
+                    değil, geleceği şekillendiren güçlü
+                    bir değer olarak görüyoruz.
+
+                    Özgün fikirleri yenilikçi dijital
+                    projelere dönüştürmek için çalışıyoruz.
+
                 </p>
 
                 <p>
-                    Türkiye'den dünyaya ulaşan özgün oyunlar,
-                    yapay zekâ sistemleri ve yazılımlar
-                    geliştirmeyi hedefliyoruz.
+
+                    Günümüzde interaktif oyunlar,
+                    yapay zekâ sistemleri, sosyal medya
+                    platformları, masaüstü uygulamaları,
+                    web teknolojileri ve canlı yayın
+                    çözümleri üzerine çalışmalar
+                    yürütüyoruz.
+
+                </p>
+
+                <p>
+
+                    Türkiye'nin teknoloji alanındaki
+                    gücünü uluslararası platformlara
+                    taşımayı, özgün yazılımlar
+                    geliştirmeyi ve dijital dünyada
+                    kalıcı bir marka olmayı hedefliyoruz.
+
                 </p>
 
             </div>
 
             <div>
 
-                <img
-                    src="logo%20(2).png"
-                    class="about-logo"
-                    alt="CAN SOFTWARE"
-                    loading="lazy"
-                >
+                <div class="about-logo-box">
+
+                    <img
+                        src="logo%20(2).png"
+                        class="about-logo"
+                        alt="CAN SOFTWARE Kurumsal Logo"
+                        loading="lazy">
+
+                </div>
 
                 <div class="history-grid">
 
-                    <div class="history-item">
+                    <div class="history-card">
+
                         <strong>2019</strong>
-                        <small>Teknolojiye İlk Adım</small>
+
+                        <span>Teknolojiye İlk Adım</span>
+
                     </div>
 
-                    <div class="history-item">
-                        <strong>🇧🇬</strong>
-                        <small>Bulgaristan'da Başlangıç</small>
+                    <div class="history-card">
+
+                        <svg
+                            class="history-flag"
+                            viewBox="0 0 90 60"
+                            role="img"
+                            aria-label="Bulgaristan Bayrağı">
+
+                            <rect width="90"
+                                  height="20"
+                                  fill="#ffffff"/>
+
+                            <rect y="20"
+                                  width="90"
+                                  height="20"
+                                  fill="#00966e"/>
+
+                            <rect y="40"
+                                  width="90"
+                                  height="20"
+                                  fill="#d62612"/>
+
+                        </svg>
+
+                        <span>Bulgaristan'da Başlangıç</span>
+
                     </div>
 
-                    <div class="history-item">
-                        <strong>🇹🇷</strong>
-                        <small>Türk Teknoloji Vizyonu</small>
+                    <div class="history-card">
+
+                        <svg
+                            class="history-flag"
+                            viewBox="0 0 90 60"
+                            role="img"
+                            aria-label="Türk Bayrağı">
+
+                            <rect width="90"
+                                  height="60"
+                                  fill="#e30a17"/>
+
+                            <circle cx="30"
+                                    cy="30"
+                                    r="15"
+                                    fill="white"/>
+
+                            <circle cx="34"
+                                    cy="30"
+                                    r="12"
+                                    fill="#e30a17"/>
+
+                            <polygon
+                                points="48,30 65,24.5
+                                54.5,39 54.5,21
+                                65,35.5"
+                                fill="white"/>
+
+                        </svg>
+
+                        <span>Türk Teknoloji Vizyonu</span>
+
                     </div>
 
-                    <div class="history-item">
+                    <div class="history-card">
+
                         <strong>GLOBAL</strong>
-                        <small>Uluslararası Hedefler</small>
+
+                        <span>Uluslararası Hedefler</span>
+
                     </div>
 
                 </div>
+
             </div>
 
         </div>
 
-        <div class="mission-grid">
+        <!-- MİSYON VE VİZYON -->
 
-            <div class="card">
+        <div class="mission-vision">
+
+            <article class="mission-box">
+
                 <div class="eyebrow">OUR MISSION</div>
-                <h3>Misyonumuz</h3>
-                <p>
-                    Yenilikçi ve kullanıcı odaklı teknolojiler
-                    geliştirerek dijital dünyanın ihtiyaçlarına
-                    özgün çözümler sunmak.
-                </p>
-            </div>
 
-            <div class="card">
-                <div class="eyebrow">OUR VISION</div>
-                <h3>Vizyonumuz</h3>
+                <h3>Misyonumuz</h3>
+
                 <p>
-                    Türkiye'den dünyaya ulaşan, oyun ve yazılım
-                    teknolojileri alanında gelişen bir marka olmak.
+
+                    Yenilikçi, güvenilir ve kullanıcı
+                    odaklı teknolojiler geliştirerek
+                    dijital dünyanın ihtiyaçlarına
+                    özgün çözümler sunmak.
+
+                    Yazılım, yapay zekâ, sosyal medya
+                    ve oyun teknolojileri alanında
+                    sürdürülebilir değer üretmek.
+
                 </p>
-            </div>
+
+            </article>
+
+            <article class="mission-box">
+
+                <div class="eyebrow">OUR VISION</div>
+
+                <h3>Vizyonumuz</h3>
+
+                <p>
+
+                    Türkiye'den dünyaya ulaşan,
+                    uluslararası ölçekte tanınan,
+                    özgün dijital ürünler geliştiren
+                    güçlü ve yenilikçi bir teknoloji
+                    markası olmak.
+
+                </p>
+
+            </article>
+
+        </div>
+
+        <div class="history-slogan">
+
+            <h3>
+
+                2019'da Bulgaristan'da başlayan yolculuk,
+                bugün Türkiye'den dünyaya uzanıyor.
+
+            </h3>
+
+            <p>
+
+                CAN SOFTWARE — GELECEĞİ KODLUYORUZ.
+
+            </p>
 
         </div>
 
     </div>
+
 </section>
 
-<!-- TEKNOLOJİLER -->
+<!-- TEKNOLOJİLERİMİZ -->
 
 <section class="reveal">
+
     <div class="container">
 
         <div class="section-head">
@@ -1244,47 +1772,127 @@ footer {
                 02 / Teknolojilerimiz
             </div>
 
-            <h2>Geleceğin Dijital Çözümleri.</h2>
+            <h2>Fikirden teknolojiye.</h2>
+
+            <p>
+
+                Dijital dünyanın farklı alanlarına
+                yönelik yenilikçi çözümler.
+
+            </p>
 
         </div>
 
         <div class="grid">
 
             <article class="card">
+
                 <div class="card-icon">🎮</div>
+
                 <h3>Interactive Oyunlar</h3>
+
                 <p>
-                    Canlı yayın izleyicilerinin oyun deneyimine
-                    doğrudan katılmasını sağlayan sistemler.
+
+                    Canlı yayın izleyicilerinin
+                    oyun deneyimine doğrudan
+                    katılmasını sağlayan sistemler.
+
                 </p>
+
             </article>
 
             <article class="card">
+
                 <div class="card-icon">&lt;/&gt;</div>
+
                 <h3>Yazılım Geliştirme</h3>
+
                 <p>
-                    Modern web uygulamaları, masaüstü
-                    yazılımları ve dijital çözümler.
+
+                    Modern web uygulamaları,
+                    masaüstü yazılımları ve
+                    kullanıcı odaklı dijital çözümler.
+
                 </p>
+
             </article>
 
             <article class="card">
+
                 <div class="card-icon">AI</div>
+
                 <h3>Yapay Zekâ</h3>
+
                 <p>
-                    Akıllı asistanlar, görsel üretim ve
-                    yeni nesil yapay zekâ teknolojileri.
+
+                    Akıllı asistanlar, araştırma,
+                    dosya analizi ve görsel
+                    üretim teknolojileri.
+
                 </p>
+
+            </article>
+
+            <article class="card">
+
+                <div class="card-icon">🌐</div>
+
+                <h3>Sosyal Medya</h3>
+
+                <p>
+
+                    İnsanları bir araya getiren,
+                    içerik paylaşımı ve sosyal
+                    iletişime yönelik yeni nesil
+                    platform teknolojileri.
+
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <div class="card-icon">🎙️</div>
+
+                <h3>Canlı Yayın Teknolojileri</h3>
+
+                <p>
+
+                    Yayıncılar için widget,
+                    hediye etkileşimi, seslendirme
+                    ve yayın yönetimi araçları.
+
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <div class="card-icon">🎵</div>
+
+                <h3>Dijital Müzik Teknolojileri</h3>
+
+                <p>
+
+                    CAN SOCIAL MUSIC kapsamında
+                    sosyal medya paylaşımlarına
+                    müzik deneyimi kazandıran
+                    platform özellikleri.
+
+                </p>
+
             </article>
 
         </div>
 
     </div>
+
 </section>
 
 <!-- INTERACTIVE OYUNLAR -->
 
 <section id="games" class="reveal">
+
     <div class="container">
 
         <div class="section-head">
@@ -1293,7 +1901,11 @@ footer {
                 03 / CAN SOFTWARE GAMES
             </div>
 
-            <h2>Yayınlarınızı Oyuna Dönüştürün.</h2>
+            <h2>
+
+                Yayınlarınızı oyuna dönüştürün.
+
+            </h2>
 
         </div>
 
@@ -1302,35 +1914,59 @@ footer {
             <div>
 
                 <div class="eyebrow">
+
                     LIVE GAMING TECHNOLOGY
+
                 </div>
 
                 <h3>
+
                     TIKTOK<br>
+
                     <span class="accent">INTERACTIVE</span><br>
+
                     OYUNLAR
+
                 </h3>
 
                 <p>
-                    TikTok LIVE yayınlarına özel interaktif
-                    oyun sistemleri geliştiriyoruz.
-                    İzleyicileriniz hediyeleri, beğenileri ve
-                    takipleriyle oyunun bir parçası olsun.
+
+                    TikTok LIVE yayınlarına özel
+                    interaktif oyun sistemleri
+                    geliştiriyoruz.
+
+                    İzleyicileriniz hediyeleri,
+                    beğenileri ve takipleriyle
+                    oyun deneyiminin bir parçası olsun.
+
                 </p>
 
                 <div class="tags">
+
                     <span>TikTok LIVE</span>
                     <span>3D Gaming</span>
                     <span>Windows</span>
                     <span>WIN Sistemi</span>
                     <span>Webhook</span>
-                    <span>Global</span>
+
                 </div>
 
                 <div class="buttons">
 
-                    <a href="#tiktok-run" class="btn btn-primary">
+                    <a
+                        href="#tiktok-run"
+                        class="btn btn-primary">
+
                         TIKTOK RUN'u Keşfet ↓
+
+                    </a>
+
+                    <a
+                        href="mailto:ahmet.utku.can1@gmail.com?subject=Interactive%20Oyunlar"
+                        class="btn">
+
+                        Bilgi Al
+
                     </a>
 
                 </div>
@@ -1341,352 +1977,506 @@ footer {
                 src="games-logo.png"
                 class="games-logo"
                 alt="CAN SOFTWARE GAMES"
-                loading="lazy"
-            >
+                loading="lazy">
+
+        </div>
+
+        <div class="grid game-grid">
+
+            <article class="card">
+
+                <div class="number">01 — INTERACTION</div>
+
+                <h3>Canlı Hediye Etkileşimi</h3>
+
+                <p>
+
+                    Hediyelerle oyun mekaniklerini
+                    gerçek zamanlı olarak etkileyin.
+
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <div class="number">02 — COMPETITION</div>
+
+                <h3>Rekabet ve WIN Sistemi</h3>
+
+                <p>
+
+                    Kazanma hedefleri, özel sayaçlar
+                    ve dinamik oyun mekanikleri.
+
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <div class="number">03 — CUSTOMIZATION</div>
+
+                <h3>Özel Oyun Geliştirme</h3>
+
+                <p>
+
+                    Yayın konseptinize uygun
+                    özelleştirilebilir interaktif
+                    oyun çözümleri.
+
+                </p>
+
+            </article>
 
         </div>
 
     </div>
+
 </section>
 
 <!-- TIKTOK RUN TÜRKİYE -->
 
-<section id="tiktok-run" class="reveal">
+<section id="tiktok-run" class="run-section reveal">
+
     <div class="container">
 
-        <div class="section-head">
-            <div class="eyebrow">
-                CAN SOFTWARE / INTERACTIVE GAMING
-            </div>
-            <h2>TIKTOK RUN TÜRKİYE</h2>
-        </div>
+        <div class="run-shell">
 
-        <div class="run-panel">
+            <div class="run-head">
 
-            <div class="run-header">
+                <div>
 
-                <div class="version">
-                    ● SÜRÜM 2.0.0
+                    <div class="eyebrow">
+
+                        CAN SOFTWARE GAMES / TIKTOK RUN
+
+                    </div>
+
+                    <h2>
+
+                        TIKTOK RUN<br>
+
+                        <span class="accent">TÜRKİYE</span>
+
+                    </h2>
+
+                    <div class="tags">
+
+                        <span>V2.0.0</span>
+                        <span>Windows</span>
+                        <span>3D Interactive</span>
+                        <span>EXE Kurulum</span>
+                        <span>🇹🇷 Türkiye</span>
+
+                    </div>
+
+                    <p style="margin-top:18px">
+
+                        CAN SOFTWARE – TIKTOK RUN TÜRKİYE,
+                        TikTok canlı yayınları için
+                        geliştirilmiş, izleyicilerin
+                        hediyelerle oyunun gidişatını
+                        değiştirebildiği 3D interaktif
+                        koşu oyunudur.
+
+                    </p>
+
+                    <p style="margin-top:15px">
+
+                        Her yayıncı kendi TikTok
+                        kullanıcı adıyla bağlanabilir
+                        ve oyununu kendi Windows
+                        bilgisayarında çalıştırabilir.
+
+                    </p>
+
+                    <div class="buttons">
+
+                        <a
+                            id="downloadLink"
+                            class="btn btn-primary"
+                            style="display:none"
+                            rel="noopener noreferrer">
+
+                            ↓ Windows İçin İndir
+
+                        </a>
+
+                        <button
+                            id="downloadUnavailable"
+                            class="btn btn-primary"
+                            disabled>
+
+                            ↓ Windows İçin İndir
+
+                        </button>
+
+                        <a href="#hediyeler" class="btn">
+
+                            Hediye Listesi
+
+                        </a>
+
+                    </div>
+
+                    <p class="download-note"
+                       id="downloadNote"
+                       aria-live="polite">
+
+                        İndirme bağlantısı henüz yayınlanmadı.
+
+                    </p>
+
                 </div>
 
-                <h2>
-                    CAN SOFTWARE<br>
-                    <span class="accent">
-                        TIKTOK RUN TÜRKİYE
-                    </span>
-                </h2>
+                <div class="goal-card">
 
-                <p>
-                    TikTok canlı yayınları için geliştirilmiş
-                    3D interaktif koşu oyunu.
-                    İzleyicileriniz hediyeler göndererek
-                    mesafenizi artırabilir, azaltabilir,
-                    WIN durumunuzu değiştirebilir veya
-                    karakterinizi demir kafese hapsedebilir.
-                </p>
+                    <div class="eyebrow">OYUNUN AMACI</div>
 
-                <div class="tags">
-                    <span>Windows</span>
-                    <span>3D Interactive</span>
-                    <span>v2.0.0</span>
-                    <span>TikTok LIVE</span>
-                </div>
+                    <strong>10.000</strong>
 
-                <div class="buttons">
+                    <b>METRE HEDEFİ</b>
 
-                    <a
-                        href="https://github.com/wpahm3tx/CAN-SOFTWARE-OFFICIAL/releases/download/v2.0.0/CAN-SOFTWARE-TIKTOK-RUN-Setup-2.0.0.exe"
-                        class="btn btn-download"
-                    >
-                        ⬇ WINDOWS İÇİN İNDİR
-                    </a>
+                    <p>
 
-                    <a href="#hediyeler" class="btn">
-                        🎁 Hediye Sistemi
-                    </a>
+                        Hedefe ulaş, geri sayımı
+                        tamamla ve WIN kazan!
 
-                    <a
-                        href="https://github.com/wpahm3tx/CAN-SOFTWARE-OFFICIAL/releases/tag/v2.0.0"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="btn"
-                    >
-                        Sürüm Bilgileri ↗
-                    </a>
+                    </p>
 
-                </div>
+                    <div class="tags"
+                         style="justify-content:center">
 
-                <div class="download-info">
-                    Windows Kurulum Dosyası • EXE • v2.0.0
-                    • GitHub Releases
+                        <span>Tek Karakter</span>
+                        <span>Trafik</span>
+                        <span>Hapis Sistemi</span>
+
+                    </div>
+
                 </div>
 
             </div>
 
             <div class="run-content">
 
-                <div class="stats">
+                <!-- HEDİYELER -->
 
-                    <div class="stat">
-                        <strong>10.000</strong>
-                        <small>Metre WIN Hedefi</small>
+                <h3 id="hediyeler" class="subhead">
+
+                    🎁 Hediyeler ve Görevler
+
+                </h3>
+
+                <div class="gift-grid">
+
+                    <div class="gift-box">
+
+                        <h4 class="positive">
+
+                            Mesafe Artıran Hediyeler
+
+                        </h4>
+
+                        <div class="gift-row">
+
+                            <span>🌹 Gül (Rose)</span>
+
+                            <b class="positive">+1.000 m</b>
+
+                        </div>
+
+                        <div class="gift-row">
+
+                            <span>❤️ Kalp (Heart)</span>
+
+                            <b class="positive">+10.000 m</b>
+
+                        </div>
+
                     </div>
 
-                    <div class="stat">
-                        <strong>3D</strong>
-                        <small>Oyun Deneyimi</small>
+                    <div class="gift-box">
+
+                        <h4 class="negative">
+
+                            Mesafe Azaltan Hediyeler
+
+                        </h4>
+
+                        <div class="gift-row">
+
+                            <span>🎵 TikTok</span>
+
+                            <b class="negative">−1.000 m</b>
+
+                        </div>
+
+                        <div class="gift-row">
+
+                            <span>🥀 Rosa</span>
+
+                            <b class="negative">−10.000 m</b>
+
+                        </div>
+
                     </div>
 
-                    <div class="stat">
-                        <strong>2.0.0</strong>
-                        <small>Oyun Sürümü</small>
+                    <div class="gift-box">
+
+                        <h4 class="positive">
+
+                            WIN Kazandıran Hediyeler
+
+                        </h4>
+
+                        <div class="gift-row">
+
+                            <span>👑 Taç</span>
+
+                            <b class="positive">+5 WIN</b>
+
+                        </div>
+
+                        <div class="gift-row">
+
+                            <span>💵 Para Yağmuru</span>
+
+                            <b class="positive">+12 WIN</b>
+
+                        </div>
+
+                        <div class="gift-row">
+
+                            <span>🦒 Zürafa</span>
+
+                            <b class="positive">+25 WIN</b>
+
+                        </div>
+
+                    </div>
+
+                    <div class="gift-box">
+
+                        <h4 class="negative">
+
+                            WIN Azaltan Hediyeler
+
+                        </h4>
+
+                        <div class="gift-row">
+
+                            <span>💗 Kalpler</span>
+
+                            <b class="negative">−5 WIN</b>
+
+                        </div>
+
+                        <div class="gift-row">
+
+                            <span>💸 Para Tabancası</span>
+
+                            <b class="negative">−12 WIN</b>
+
+                        </div>
+
+                        <div class="gift-row">
+
+                            <span>🌌 Galaksi</span>
+
+                            <b class="negative">−25 WIN</b>
+
+                        </div>
+
+                    </div>
+
+                    <div class="gift-box">
+
+                        <h4 class="neutral">
+
+                            Hapis Sistemi
+
+                        </h4>
+
+                        <div class="gift-row">
+
+                            <span>☕ Türk Kahvesi</span>
+
+                            <b class="negative">5 sn hapis</b>
+
+                        </div>
+
+                        <div class="gift-row">
+
+                            <span>🧿 Mavi Boncuk</span>
+
+                            <b class="positive">5 sn kurtarır</b>
+
+                        </div>
+
+                    </div>
+
+                    <div class="gift-box">
+
+                        <h4>
+
+                            Ücretsiz İzleyici Etkileşimleri
+
+                        </h4>
+
+                        <div class="gift-row">
+
+                            <span>👍 Beğeni</span>
+
+                            <b class="positive">+500 m</b>
+
+                        </div>
+
+                        <div class="gift-row">
+
+                            <span>👤 Takip</span>
+
+                            <b class="negative">−500 m</b>
+
+                        </div>
+
                     </div>
 
                 </div>
 
                 <!-- HEDİYE GÖRSELİ -->
 
-                <div id="hediyeler">
+                <h3 class="subhead">Yayın Hediye Görseli</h3>
 
-                    <h3>🎁 Hediye ve Görev Sistemi</h3>
+                <figure class="gift-image">
 
-                    <div class="gift-poster">
+                    <a
+                        href="tiktok-run-hediyeler.png"
+                        target="_blank"
+                        rel="noopener noreferrer">
 
                         <img
                             src="tiktok-run-hediyeler.png"
-                            alt="CAN SOFTWARE TIKTOK RUN Hediye Tablosu"
-                            id="giftImage"
-                            loading="lazy"
-                            tabindex="0"
-                            role="button"
-                            aria-label="Hediye görselini büyüt"
-                        >
+                            alt="TIKTOK RUN Türkiye Hediye Görseli"
+                            loading="lazy">
 
-                        <p>
-                            Görseli büyütmek için üzerine tıklayın.
-                        </p>
+                    </a>
 
-                        <div class="buttons">
+                    <figcaption>
 
-                            <a
-                                href="tiktok-run-hediyeler.png"
-                                class="btn btn-primary"
-                                download
-                            >
-                                ⬇ Hediye Görselini İndir
-                            </a>
+                        Görseli büyütmek için tıklayın.
+                        Galaksi hediyesi için güncel
+                        açıklamadaki −25 WIN değeri
+                        esas alınmıştır.
 
-                            <button
-                                class="btn"
-                                id="zoomButton"
-                                type="button"
-                            >
-                                🔍 Tam Ekran Görüntüle
-                            </button>
+                    </figcaption>
 
-                        </div>
+                </figure>
 
-                    </div>
+                <div class="buttons">
 
-                </div>
+                    <a
+                        href="tiktok-run-hediyeler.png"
+                        download
+                        class="btn">
 
-                <!-- HEDİYE TABLOLARI -->
+                        ↓ Hediye Görselini İndir (PNG)
 
-                <div class="gift-grid">
-
-                    <div class="gift-box">
-
-                        <div class="gift-title positive">
-                            MESAFE ARTIRAN HEDİYELER
-                        </div>
-
-                        <div class="gift-row">
-                            <span>🌹 Gül</span>
-                            <b class="positive">+1.000 m</b>
-                        </div>
-
-                        <div class="gift-row">
-                            <span>❤️ Kalp</span>
-                            <b class="positive">+10.000 m</b>
-                        </div>
-
-                        <div class="gift-row">
-                            <span>👍 Beğeni</span>
-                            <b class="positive">+500 m</b>
-                        </div>
-
-                    </div>
-
-                    <div class="gift-box">
-
-                        <div class="gift-title negative">
-                            MESAFE AZALTAN HEDİYELER
-                        </div>
-
-                        <div class="gift-row">
-                            <span>🎵 TikTok</span>
-                            <b class="negative">-1.000 m</b>
-                        </div>
-
-                        <div class="gift-row">
-                            <span>🥀 Rosa</span>
-                            <b class="negative">-10.000 m</b>
-                        </div>
-
-                        <div class="gift-row">
-                            <span>👤 Takip</span>
-                            <b class="negative">-500 m</b>
-                        </div>
-
-                    </div>
-
-                    <div class="gift-box">
-
-                        <div class="gift-title positive">
-                            WIN KAZANDIRAN HEDİYELER
-                        </div>
-
-                        <div class="gift-row">
-                            <span>👑 Taç</span>
-                            <b class="positive">+5 WIN</b>
-                        </div>
-
-                        <div class="gift-row">
-                            <span>💵 Para Yağmuru</span>
-                            <b class="positive">+12 WIN</b>
-                        </div>
-
-                        <div class="gift-row">
-                            <span>🦒 Zürafa</span>
-                            <b class="positive">+25 WIN</b>
-                        </div>
-
-                    </div>
-
-                    <div class="gift-box">
-
-                        <div class="gift-title special">
-                            ÖZEL HEDİYELER
-                        </div>
-
-                        <div class="gift-row">
-                            <span>🧿 Nazar Boncuğu</span>
-                            <b class="positive">5 sn kurtar</b>
-                        </div>
-
-                        <div class="gift-row">
-                            <span>☕ Kahve</span>
-                            <b class="negative">5 sn hapis</b>
-                        </div>
-
-                        <div class="gift-row">
-                            <span>🎁 Diğer hediyeler</span>
-                            <b class="special">Görseli incele</b>
-                        </div>
-
-                    </div>
+                    </a>
 
                 </div>
 
                 <!-- OYUN ÖZELLİKLERİ -->
 
-                <h3>⚡ Oyun Özellikleri</h3>
+                <h3 class="subhead">Oyun Özellikleri</h3>
 
-                <div class="features">
+                <ul class="feature-list">
 
-                    <div class="feature">
-                        3D interaktif koşu sistemi
-                    </div>
+                    <li>3D oyun dünyası ve tek karakterli oynanış</li>
 
-                    <div class="feature">
-                        TikTok LIVE hediye etkileşimi
-                    </div>
+                    <li>TikTok LIVE izleyici etkileşimleri</li>
 
-                    <div class="feature">
-                        10.000 metre WIN hedefi
-                    </div>
+                    <li>Gerçek zamanlı hediye sistemi</li>
 
-                    <div class="feature">
-                        Mesafe artırma ve azaltma
-                    </div>
+                    <li>Mesafe ve WIN sayaçları</li>
 
-                    <div class="feature">
-                        Demir kafes ve hapis sistemi
-                    </div>
+                    <li>3D demir kafes ve hapis süresi</li>
 
-                    <div class="feature">
-                        WIN artırma ve azaltma sistemi
-                    </div>
+                    <li>Trafik ve çarpışma sistemi</li>
 
-                    <div class="feature">
-                        Beğeni ve takip etkileşimleri
-                    </div>
+                    <li>Klavye ile karakter kontrolü</li>
 
-                    <div class="feature">
-                        Windows masaüstü uygulaması
-                    </div>
+                    <li>TikTok LIVE doğrudan bağlantı desteği</li>
 
-                    <div class="feature">
-                        Karakter hareket kontrolleri
-                    </div>
+                    <li>TikWidget webhook desteği</li>
 
-                    <div class="feature">
-                        Oyun içi ayar menüsü
-                    </div>
+                    <li>TikFinity webhook desteği</li>
 
-                    <div class="feature">
-                        Canlı yayın oyun konsepti
-                    </div>
+                    <li>DevFinity webhook desteği</li>
 
-                    <div class="feature">
-                        Hediye bağlantı sistemi
-                    </div>
+                    <li>Windows bilgisayar desteği</li>
 
-                </div>
+                </ul>
 
-                <!-- KURULUM -->
+                <h3 class="subhead">Kurulum ve Kullanım</h3>
 
-                <h3>💻 Nasıl Kurulur?</h3>
+                <ol class="steps">
 
-                <div class="install">
+                    <li>
 
-                    <ol>
+                        Windows kurulum dosyasını
+                        indirme bağlantısından indirin.
 
-                        <li>
-                            Windows İçin İndir butonuna basın.
-                        </li>
+                    </li>
 
-                        <li>
-                            İndirilen EXE kurulum dosyasını açın.
-                        </li>
+                    <li>
 
-                        <li>
-                            Kurulum ekranındaki adımları tamamlayın.
-                        </li>
+                        Dosyanın güvenilir kaynaktan
+                        geldiğini doğruladıktan sonra
+                        kurulum sihirbazını çalıştırın.
 
-                        <li>
-                            CAN SOFTWARE – TIKTOK RUN oyununu
-                            başlatın.
-                        </li>
+                    </li>
 
-                        <li>
-                            Oyun ve TikTok LIVE bağlantı
-                            ayarlarınızı yapılandırın.
-                        </li>
+                    <li>
 
-                        <li>
-                            Yayına başlamadan önce hediye
-                            etkileşimlerini test edin.
-                        </li>
+                        Oyunu açın ve TikTok kullanıcı
+                        adınızla bağlantı kurun veya
+                        webhook uygulamanızı yapılandırın.
 
-                    </ol>
+                    </li>
 
-                    <div class="notice">
-                        Platform: Windows.
-                        Minimum sistem gereksinimleri henüz
-                        açıklanmamıştır. Kurulum ve bağlantı
-                        sorunları için CAN SOFTWARE ile iletişime geçin.
-                    </div>
+                    <li>
+
+                        Yayında hediyeleri, beğenileri
+                        ve takipleri test edin.
+
+                    </li>
+
+                    <li>
+
+                        10.000 metre hedefine ulaşın,
+                        geri sayımı tamamlayın
+                        ve WIN kazanın.
+
+                    </li>
+
+                </ol>
+
+                <div class="notice">
+
+                    Platform: Windows. Minimum işlemci,
+                    RAM ve ekran kartı gereksinimleri
+                    henüz açıklanmamıştır.
+
+                    Teknik destek için
+
+                    <a
+                        href="mailto:ahmet.utku.can1@gmail.com"
+                        style="text-decoration:underline">
+
+                        e-posta ile ulaşabilirsiniz.
+
+                    </a>
 
                 </div>
 
@@ -1694,139 +2484,602 @@ footer {
 
             <div class="run-end">
 
-                <h3>
-                    Yayın Senin, Oyunun Kaderi
-                    İzleyicilerin Elinde!
-                </h3>
+                Yayın senin, oyunun kaderi
+                izleyicilerin elinde!
 
-                <div class="buttons"
-                     style="justify-content:center">
+                <br>
 
-                    <a
-                        href="https://github.com/wpahm3tx/CAN-SOFTWARE-OFFICIAL/releases/download/v2.0.0/CAN-SOFTWARE-TIKTOK-RUN-Setup-2.0.0.exe"
-                        class="btn btn-download"
-                    >
-                        ⬇ TIKTOK RUN 2.0.0 İNDİR
-                    </a>
+                <span class="eyebrow">
 
-                </div>
-
-                <div class="download-info">
                     Geliştirici: CAN SOFTWARE
-                </div>
+
+                </span>
 
             </div>
 
         </div>
 
     </div>
+
 </section>
 
-<!-- YAZILIMLAR -->
+<!-- YAZILIMLAR VE PROJE KARTLARI -->
 
 <section id="software" class="reveal">
+
     <div class="container">
 
         <div class="section-head">
 
             <div class="eyebrow">
-                04 / Yazılımlarımız
+
+                04 / Yazılımlar ve Projelerimiz
+
             </div>
 
-            <h2>CAN SOFTWARE Ekosistemi.</h2>
+            <h2>CAN SOFTWARE ekosistemi.</h2>
+
+            <p>
+
+                Türkiye'den dünyaya geliştirdiğimiz
+                yazılım, yapay zekâ ve sosyal
+                medya teknolojilerini keşfedin.
+
+            </p>
 
         </div>
 
         <div class="grid software-grid">
 
+            <!-- AI PRO -->
+
             <article class="card">
 
-                <div class="card-icon">AI</div>
-
                 <div class="status">
+
                     ARTIFICIAL INTELLIGENCE
+
                 </div>
+
+                <div class="card-icon">AI</div>
 
                 <h3>CAN SOFTWARE AI PRO</h3>
 
                 <p>
-                    Akıllı sohbet, araştırma, dosya analizi
-                    ve görsel üretim özellikleri üzerine
-                    geliştirilen yapay zekâ platformumuz.
+
+                    Akıllı sohbet, araştırma,
+                    dosya analizi ve görsel üretim
+                    özellikleri üzerine geliştirilen
+                    yapay zekâ platformumuz.
+
                 </p>
 
                 <div class="tags">
-                    <span>AI</span>
-                    <span>Türkçe</span>
+
+                    <span>Yapay Zekâ</span>
                     <span>Web Platform</span>
+                    <span>Türkçe</span>
+
                 </div>
 
-                <a
-                    href="https://cansoftware-bice.vercel.app/"
-                    class="btn btn-primary"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Yapay Zekâyı Keşfet ↗
-                </a>
+                <div class="project-buttons">
+
+                    <a
+                        href="https://cansoftware-bice.vercel.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn btn-primary">
+
+                        Platformu Keşfet ↗
+
+                    </a>
+
+                </div>
 
             </article>
 
+            <!-- CAN SOFTWARE LIVE -->
+
             <article class="card">
 
-                <div class="card-icon">📡</div>
-
                 <div class="status">
+
                     GELİŞTİRME AŞAMASINDA
+
                 </div>
+
+                <div class="card-icon">🎙️</div>
 
                 <h3>CAN SOFTWARE LIVE</h3>
 
                 <p>
-                    TikTok yayıncılarına özel hediye
-                    etkileşimleri, widget sistemleri,
-                    yorum seslendirme ve oyun
-                    entegrasyonları üzerine geliştirilen
-                    Windows uygulamamız.
+
+                    TikTok yayıncılarına özel
+                    hediye etkileşimleri,
+                    yorum seslendirme,
+                    widget sistemleri ve interaktif
+                    oyun entegrasyonları üzerine
+                    geliştirilen masaüstü yazılımı.
+
                 </p>
 
                 <div class="tags">
+
                     <span>Windows</span>
                     <span>TTS</span>
                     <span>Widgets</span>
                     <span>Live Events</span>
+
                 </div>
 
-                <a href="#development" class="btn">
-                    Geliştirme Süreci →
-                </a>
+                <div class="project-buttons">
+
+                    <a
+                        href="#development"
+                        class="btn">
+
+                        Geliştirme Süreci →
+
+                    </a>
+
+                </div>
+
+            </article>
+
+            <!-- CAN SOCIAL PROJE KARTI -->
+
+            <article class="card can-social-card">
+
+                <div class="status">
+
+                    V3.1 — BETA
+
+                </div>
+
+                <div class="card-icon">🌐</div>
+
+                <h3>
+
+                    CAN <span class="accent">SOCIAL</span>
+
+                </h3>
+
+                <p>
+
+                    Türkiye'den dünyaya sosyalleşmenin
+                    yeni adresi!
+
+                    Fotoğraf, video, hikâye, Reels,
+                    özel mesajlaşma ve müzik
+                    özellikleriyle yeni nesil
+                    global sosyal medya platformu.
+
+                </p>
+
+                <div class="tags">
+
+                    <span>Global</span>
+                    <span>Sosyal Medya</span>
+                    <span>Reels</span>
+                    <span>Music</span>
+                    <span>🇹🇷 Türkiye</span>
+
+                </div>
+
+                <div class="project-buttons">
+
+                    <a
+                        href="#can-social"
+                        class="btn">
+
+                        Proje Detayları ↓
+
+                    </a>
+
+                    <a
+                        href="https://can-social-v2.vercel.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn btn-primary">
+
+                        CAN SOCIAL'a Git ↗
+
+                    </a>
+
+                </div>
 
             </article>
 
         </div>
 
+        <!-- CAN SOCIAL DETAYLI TANITIM -->
+
+        <div id="can-social" class="can-social-panel">
+
+            <div class="eyebrow">
+
+                CAN SOFTWARE OFFICIAL / GLOBAL PROJECT
+
+            </div>
+
+            <h2 class="can-social-title">
+
+                CAN <span class="accent">SOCIAL</span>
+
+            </h2>
+
+            <div class="tags">
+
+                <span>🇹🇷 Türkiye</span>
+                <span>Global Social Media</span>
+                <span>V3.1 Beta</span>
+                <span>CAN SOFTWARE OFFICIAL</span>
+
+            </div>
+
+            <h3 style="margin-top:25px;font-size:26px">
+
+                Global Sosyal Medya Platformu
+
+            </h3>
+
+            <h4 style="margin-top:12px;font-size:18px">
+
+                Türkiye'den dünyaya,
+                sosyalleşmenin yeni adresi!
+
+            </h4>
+
+            <p class="can-social-description">
+
+                CAN SOCIAL, CAN SOFTWARE tarafından
+                geliştirilen, kullanıcıların özgürce
+                içerik paylaşabileceği, yeni insanlarla
+                tanışabileceği ve iletişim kurabileceği
+                modern bir sosyal medya platformudur.
+
+            </p>
+
+            <p class="can-social-description">
+
+                Özel siyah-kırmızı neon tasarımı,
+                Türk bayraklı kurt logosu ve kullanıcı
+                dostu arayüzüyle kendine özgü bir
+                sosyal medya deneyimi sunmayı
+                hedeflemektedir.
+
+            </p>
+
+            <div class="buttons">
+
+                <a
+                    href="https://can-social-v2.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-primary">
+
+                    CAN SOCIAL'A GİRİŞ YAP ↗
+
+                </a>
+
+                <a
+                    href="#can-social-features"
+                    class="btn">
+
+                    Özellikleri Keşfet ↓
+
+                </a>
+
+            </div>
+
+            <!-- CAN SOCIAL ÖZELLİKLERİ -->
+
+            <h3
+                id="can-social-features"
+                class="can-social-subtitle">
+
+                Platform Özellikleri
+
+            </h3>
+
+            <div class="can-social-features">
+
+                <article class="can-social-feature">
+
+                    <span class="feature-icon">👤</span>
+
+                    <h4>Kişisel Hesap ve Profil</h4>
+
+                    <p>
+
+                        Kişisel hesabınızı oluşturun
+                        ve profilinizi düzenleyin.
+
+                    </p>
+
+                </article>
+
+                <article class="can-social-feature">
+
+                    <span class="feature-icon">📷</span>
+
+                    <h4>Fotoğraf ve Video Paylaşımı</h4>
+
+                    <p>
+
+                        Fotoğraflarınızı ve videolarınızı
+                        diğer kullanıcılarla paylaşın.
+
+                    </p>
+
+                </article>
+
+                <article class="can-social-feature">
+
+                    <span class="feature-icon">⏳</span>
+
+                    <h4>24 Saatlik Hikâyeler</h4>
+
+                    <p>
+
+                        Günlük anlarınızı 24 saatlik
+                        hikâyelerle paylaşın.
+
+                    </p>
+
+                </article>
+
+                <article class="can-social-feature">
+
+                    <span class="feature-icon">🎬</span>
+
+                    <h4>Reels Kısa Video Sistemi</h4>
+
+                    <p>
+
+                        Kısa videolar oluşturun,
+                        paylaşın ve yeni içerikler
+                        keşfedin.
+
+                    </p>
+
+                </article>
+
+                <article class="can-social-feature">
+
+                    <span class="feature-icon">💬</span>
+
+                    <h4>Özel Mesajlaşma</h4>
+
+                    <p>
+
+                        Kullanıcılarla özel mesajlaşın
+                        ve görüldü bilgilerini
+                        takip edin.
+
+                    </p>
+
+                </article>
+
+                <article class="can-social-feature">
+
+                    <span class="feature-icon">🔎</span>
+
+                    <h4>Kullanıcı Arama ve Takip</h4>
+
+                    <p>
+
+                        Yeni insanlarla tanışın,
+                        kullanıcıları takip edin
+                        ve sosyal çevrenizi genişletin.
+
+                    </p>
+
+                </article>
+
+                <article class="can-social-feature">
+
+                    <span class="feature-icon">❤️</span>
+
+                    <h4>Beğeni ve Yorumlar</h4>
+
+                    <p>
+
+                        Gönderileri beğenin,
+                        yorum yapın ve diğer
+                        kullanıcılarla etkileşime geçin.
+
+                    </p>
+
+                </article>
+
+                <article class="can-social-feature">
+
+                    <span class="feature-icon">🎵</span>
+
+                    <h4>CAN SOCIAL MUSIC</h4>
+
+                    <p>
+
+                        CAN SOCIAL'ın müzik
+                        kütüphanesini keşfedin.
+
+                    </p>
+
+                </article>
+
+                <article class="can-social-feature">
+
+                    <span class="feature-icon">🎧</span>
+
+                    <h4>Müzikli Paylaşımlar</h4>
+
+                    <p>
+
+                        Gönderilerinize ve
+                        hikâyelerinize müzik ekleyerek
+                        içeriklerinizi kişiselleştirin.
+
+                    </p>
+
+                </article>
+
+                <article class="can-social-feature">
+
+                    <span class="feature-icon">🔵</span>
+
+                    <h4>Mavi Tik Sistemi</h4>
+
+                    <p>
+
+                        Doğrulanmış hesaplar
+                        ve mavi tik sistemi.
+
+                    </p>
+
+                </article>
+
+                <article class="can-social-feature">
+
+                    <span class="feature-icon">🛡️</span>
+
+                    <h4>Gelişmiş Yönetici Paneli</h4>
+
+                    <p>
+
+                        Platform yönetimi ve
+                        moderasyon için geliştirilen
+                        yönetici araçları.
+
+                    </p>
+
+                </article>
+
+                <article class="can-social-feature">
+
+                    <span class="feature-icon">📱</span>
+
+                    <h4>Çoklu Cihaz Desteği</h4>
+
+                    <p>
+
+                        Mobil cihazlar ve
+                        bilgisayarlar için uyumlu,
+                        kullanıcı dostu arayüz.
+
+                    </p>
+
+                </article>
+
+            </div>
+
+            <!-- CAN SOCIAL PROJE BİLGİLERİ -->
+
+            <div class="can-social-info">
+
+                <div class="can-social-info-box">
+
+                    <small>GELİŞTİRİCİ</small>
+
+                    <strong>Ahmet Utku Can</strong>
+
+                </div>
+
+                <div class="can-social-info-box">
+
+                    <small>MARKA</small>
+
+                    <strong>CAN SOFTWARE OFFICIAL</strong>
+
+                </div>
+
+                <div class="can-social-info-box">
+
+                    <small>SÜRÜM</small>
+
+                    <strong>V3.1 — Beta</strong>
+
+                </div>
+
+                <div class="can-social-info-box">
+
+                    <small>MENŞEİ</small>
+
+                    <strong>🇹🇷 TÜRKİYE</strong>
+
+                </div>
+
+            </div>
+
+            <p class="can-social-description">
+
+                CAN SOCIAL, sürekli geliştirilen
+                ve yeni özelliklerle büyümeyi
+                hedefleyen bir CAN SOFTWARE
+                projesidir.
+
+            </p>
+
+            <div class="can-social-slogan">
+
+                <h3>
+
+                    CAN SOCIAL — Bir platformdan
+                    daha fazlası.
+
+                </h3>
+
+                <p>
+
+                    TÜRKİYE'DEN DÜNYAYA SOSYAL MEDYA
+
+                </p>
+
+                <a
+                    href="https://can-social-v2.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-primary">
+
+                    Şimdi CAN SOCIAL'ı Keşfet ↗
+
+                </a>
+
+            </div>
+
+        </div>
+
     </div>
+
 </section>
 
 <!-- GELİŞTİRME MERKEZİ -->
 
 <section id="development" class="reveal">
+
     <div class="container">
 
         <div class="section-head">
 
             <div class="eyebrow">
+
                 05 / Development Center
+
             </div>
 
             <h2>
-                Sürekli Gelişim.<br>
-                Yeni Teknolojiler.
+
+                Sürekli gelişim.<br>
+
+                Yeni teknolojiler.
+
             </h2>
 
             <p>
-                Geliştirme alanlarımız ve geleceğe
-                yönelik proje hedeflerimiz.
+
+                CAN SOFTWARE geliştirme alanları
+                ve geleceğe yönelik proje hedefleri.
+
             </p>
 
         </div>
@@ -1834,89 +3087,176 @@ footer {
         <div class="roadmap">
 
             <div class="roadmap-row">
+
                 <strong>01</strong>
+
                 <h3>TikTok Interactive Oyunlar</h3>
+
                 <p>
-                    Yeni oyun konseptleri ve canlı yayın
-                    etkileşim mekanikleri.
+
+                    Yeni oyun konseptleri,
+                    hediye etkileşimleri ve
+                    canlı yayın mekanikleri.
+
                 </p>
+
             </div>
 
             <div class="roadmap-row">
+
                 <strong>02</strong>
+
                 <h3>CAN SOFTWARE LIVE</h3>
+
                 <p>
-                    Yayın yönetimi, widget sistemleri
-                    ve yayıncı araçları.
+
+                    Yayın yönetimi, widget
+                    sistemleri ve yayıncı araçları.
+
                 </p>
+
             </div>
 
             <div class="roadmap-row">
+
                 <strong>03</strong>
+
                 <h3>Yapay Zekâ Teknolojileri</h3>
+
                 <p>
-                    Yapay zekâ altyapıları ve
-                    yeni nesil özellikler.
+
+                    Yapay zekâ altyapıları,
+                    yeni özellikler ve
+                    performans çalışmaları.
+
                 </p>
+
             </div>
 
             <div class="roadmap-row">
+
                 <strong>04</strong>
-                <h3>Yeni Nesil Yazılımlar</h3>
+
+                <h3>CAN SOCIAL</h3>
+
                 <p>
-                    Masaüstü ve web tabanlı
-                    dijital ürünler.
+
+                    Sosyal medya platformunun
+                    geliştirilmesi, kullanıcı deneyimi
+                    ve yeni platform özellikleri.
+
                 </p>
+
+            </div>
+
+            <div class="roadmap-row">
+
+                <strong>05</strong>
+
+                <h3>CAN SOCIAL MUSIC</h3>
+
+                <p>
+
+                    Müzik kütüphanesi ve
+                    sosyal medya içeriklerinde
+                    müzik deneyimi.
+
+                </p>
+
+            </div>
+
+            <div class="roadmap-row">
+
+                <strong>06</strong>
+
+                <h3>Yeni Nesil Yazılımlar</h3>
+
+                <p>
+
+                    Masaüstü ve web tabanlı
+                    yeni dijital ürünler.
+
+                </p>
+
             </div>
 
         </div>
 
     </div>
+
 </section>
 
 <!-- KURUCU -->
 
 <section id="founder" class="reveal">
+
     <div class="container">
 
         <div class="section-head">
 
             <div class="eyebrow">
+
                 06 / Kurucumuz
+
             </div>
 
-            <h2>Markamızın Arkasındaki Vizyon.</h2>
+            <h2>
+
+                Markamızın arkasındaki vizyon.
+
+            </h2>
 
         </div>
 
         <div class="founder">
 
-            <div class="founder-avatar">
-                AC
-            </div>
+            <div class="founder-avatar">AC</div>
 
             <div>
 
                 <div class="eyebrow">
-                    FOUNDER & DEVELOPER
+
+                    FOUNDER &amp; DEVELOPER
+
                 </div>
 
                 <h3>Ahmet Utku Can</h3>
 
                 <p>
-                    CAN SOFTWARE markasının kurucusu
-                    ve geliştiricisidir. 2019 yılında
-                    Bulgaristan'da başladığı yazılım
-                    ve teknoloji yolculuğunu bugün
-                    CAN SOFTWARE çatısı altında
+
+                    CAN SOFTWARE markasının
+                    kurucusu ve geliştiricisidir.
+
+                    2019 yılında Bulgaristan'da
+                    başladığı yazılım ve teknoloji
+                    yolculuğunu bugün CAN SOFTWARE
+                    OFFICIAL çatısı altında
                     sürdürmektedir.
+
+                </p>
+
+                <p>
+
+                    İnteraktif oyunlar, yapay zekâ,
+                    sosyal medya platformları,
+                    yazılım geliştirme ve canlı
+                    yayın teknolojileri üzerine
+                    çalışmalar yürütmektedir.
+
+                    Özgün projelerle Türkiye'den
+                    uluslararası pazarlara ulaşmayı
+                    hedeflemektedir.
+
                 </p>
 
                 <div class="tags">
+
                     <span>Since 2019</span>
                     <span>Founder</span>
                     <span>Software Developer</span>
                     <span>Game Developer</span>
+                    <span>CAN SOCIAL Founder</span>
+
                 </div>
 
             </div>
@@ -1924,25 +3264,31 @@ footer {
         </div>
 
     </div>
+
 </section>
 
 <!-- SOSYAL MEDYA -->
 
 <section id="social" class="reveal">
+
     <div class="container">
 
         <div class="section-head">
 
             <div class="eyebrow">
+
                 07 / CAN SOFTWARE NETWORK
+
             </div>
 
-            <h2>Bizi Takip Edin.</h2>
+            <h2>Bizi takip edin.</h2>
 
             <p>
+
                 Yeni projeler, oyun tanıtımları,
-                destek ve iş birlikleri için
-                resmî hesaplarımız.
+                geliştirme süreçleri ve iş birlikleri
+                için resmî hesaplarımız.
+
             </p>
 
         </div>
@@ -1951,17 +3297,22 @@ footer {
 
             <a
                 href="mailto:ahmet.utku.can1@gmail.com"
-                class="card social-card"
-            >
+                class="card social-card">
 
                 <div class="card-icon">✉</div>
 
                 <h3>E-posta</h3>
 
-                <p>ahmet.utku.can1@gmail.com</p>
+                <p class="address">
 
-                <span class="social-link">
+                    ahmet.utku.can1@gmail.com
+
+                </p>
+
+                <span class="arrow">
+
                     E-posta Gönder ↗
+
                 </span>
 
             </a>
@@ -1970,8 +3321,7 @@ footer {
                 href="https://www.instagram.com/can.software1/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="card social-card"
-            >
+                class="card social-card">
 
                 <div class="card-icon">◎</div>
 
@@ -1979,8 +3329,10 @@ footer {
 
                 <p>@can.software1</p>
 
-                <span class="social-link">
+                <span class="arrow">
+
                     Profili Ziyaret Et ↗
+
                 </span>
 
             </a>
@@ -1989,8 +3341,7 @@ footer {
                 href="https://www.tiktok.com/@can.software1"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="card social-card"
-            >
+                class="card social-card">
 
                 <div class="card-icon">♫</div>
 
@@ -1998,8 +3349,35 @@ footer {
 
                 <p>@can.software1</p>
 
-                <span class="social-link">
+                <span class="arrow">
+
                     Profili Ziyaret Et ↗
+
+                </span>
+
+            </a>
+
+            <a
+                href="https://can-social-v2.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="card social-card can-social-card">
+
+                <div class="card-icon">🌐</div>
+
+                <h3>CAN SOCIAL</h3>
+
+                <p>
+
+                    Kendi sosyal medya platformumuzu
+                    keşfedin.
+
+                </p>
+
+                <span class="arrow">
+
+                    Platforma Git ↗
+
                 </span>
 
             </a>
@@ -2007,6 +3385,7 @@ footer {
         </div>
 
     </div>
+
 </section>
 
 </main>
@@ -2014,9 +3393,10 @@ footer {
 <!-- FOOTER -->
 
 <footer>
+
     <div class="container">
 
-        <div class="footer-grid">
+        <div class="footer-top">
 
             <div>
 
@@ -2024,21 +3404,34 @@ footer {
 
                     <img
                         src="logo%20(2).png"
+                        class="brand-logo"
                         alt="CAN SOFTWARE"
-                    >
+                        loading="lazy">
 
-                    <div class="brand-text">
+                    <div class="brand-name">
+
                         CAN SOFTWARE
-                        <small>TECHNOLOGY & GAMES</small>
+
+                        <small>
+
+                            TECHNOLOGY &amp; GAMES
+
+                        </small>
+
                     </div>
 
                 </a>
 
-                <p>
-                    2019'da Bulgaristan'da başlayan teknoloji
-                    yolculuğu. Bugün Türkiye'den dünyaya
-                    interaktif oyunlar, yapay zekâ ve
-                    yeni nesil yazılımlar.
+                <p class="footer-description">
+
+                    2019'da Bulgaristan'da başlayan
+                    teknoloji yolculuğu.
+
+                    Bugün Türkiye'den dünyaya
+                    interaktif oyunlar, yapay zekâ,
+                    sosyal medya ve yeni nesil
+                    yazılımlar.
+
                 </p>
 
             </div>
@@ -2048,22 +3441,26 @@ footer {
                 <strong>Kurumsal</strong>
 
                 <a href="#about">Hakkımızda</a>
+
                 <a href="#founder">Kurucumuz</a>
+
                 <a href="#development">Geliştirme</a>
 
             </div>
 
             <div class="footer-links">
 
-                <strong>Teknolojiler</strong>
+                <strong>Projelerimiz</strong>
 
                 <a href="#games">Interactive Oyunlar</a>
-                <a href="#tiktok-run">TIKTOK RUN</a>
-                <a href="#software">Yazılımlar</a>
 
-                <a href="https://cansoftware-bice.vercel.app/">
-                    CAN SOFTWARE AI
-                </a>
+                <a href="#tiktok-run">TIKTOK RUN TÜRKİYE</a>
+
+                <a href="#software">CAN SOFTWARE AI PRO</a>
+
+                <a href="#software">CAN SOFTWARE LIVE</a>
+
+                <a href="#can-social">CAN SOCIAL</a>
 
             </div>
 
@@ -2071,20 +3468,37 @@ footer {
 
                 <strong>Sosyal Medya</strong>
 
-                <a href="https://www.instagram.com/can.software1/">
+                <a
+                    href="https://www.instagram.com/can.software1/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
                     Instagram
+
                 </a>
 
-                <a href="https://www.tiktok.com/@can.software1">
+                <a
+                    href="https://www.tiktok.com/@can.software1"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
                     TikTok
+
+                </a>
+
+                <a
+                    href="https://can-social-v2.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    CAN SOCIAL
+
                 </a>
 
                 <a href="mailto:ahmet.utku.can1@gmail.com">
-                    E-posta
-                </a>
 
-                <a href="https://github.com/wpahm3tx/CAN-SOFTWARE-OFFICIAL">
-                    GitHub
+                    E-posta
+
                 </a>
 
             </div>
@@ -2094,176 +3508,142 @@ footer {
         <div class="footer-bottom">
 
             <span>
+
                 © <span id="year">2026</span>
-                CAN SOFTWARE. Tüm hakları saklıdır.
+                CAN SOFTWARE OFFICIAL.
+                Tüm hakları saklıdır.
+
             </span>
 
             <span>
+
                 Kurucu: Ahmet Utku Can
+
             </span>
 
             <span>
+
                 🇹🇷 Türkiye'den Dünyaya
+
             </span>
 
         </div>
 
         <p class="fineprint">
+
             CAN SOFTWARE bağımsız bir yazılım markasıdır.
             TikTok ile resmî bir ortaklığı bulunmamaktadır.
+
         </p>
 
     </div>
+
 </footer>
-
-<!-- TAM EKRAN GÖRSEL -->
-
-<div
-    class="lightbox"
-    id="lightbox"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Hediye görseli"
-    aria-hidden="true"
->
-
-    <button
-        class="lightbox-close"
-        id="closeLightbox"
-        aria-label="Kapat"
-    >×</button>
-
-    <img
-        src="tiktok-run-hediyeler.png"
-        alt="TIKTOK RUN Hediye Tablosu"
-    >
-
-</div>
 
 <script>
 
-// MOBİL MENÜ
+/* TIKTOK RUN İNDİRME BAĞLANTISI */
+
+// GitHub Releases EXE bağlantınızı buraya yazın.
+
+const DOWNLOAD_URL = "";
+
+const downloadLink =
+    document.getElementById("downloadLink");
+
+const downloadUnavailable =
+    document.getElementById("downloadUnavailable");
+
+const downloadNote =
+    document.getElementById("downloadNote");
+
+if (DOWNLOAD_URL.trim()) {
+
+    try {
+
+        const url = new URL(DOWNLOAD_URL);
+
+        if (url.protocol === "https:") {
+
+            downloadLink.href = url.href;
+
+            downloadLink.style.display = "inline-flex";
+
+            downloadUnavailable.style.display = "none";
+
+            downloadNote.textContent =
+                "Windows kurulum dosyası • V2.0.0 • Yaklaşık 127 MiB";
+
+        }
+
+    } catch (error) {
+
+        console.warn("Geçersiz indirme bağlantısı.");
+
+    }
+
+}
+
+/* MOBİL MENÜ */
 
 const menuBtn = document.getElementById("menuBtn");
+
 const nav = document.getElementById("nav");
 
 function closeMenu() {
-    nav.classList.remove("active");
-    menuBtn.setAttribute("aria-expanded", "false");
-}
 
-menuBtn.addEventListener("click", function() {
-
-    const active = nav.classList.toggle("active");
+    nav.classList.remove("open");
 
     menuBtn.setAttribute(
         "aria-expanded",
-        String(active)
+        "false"
+    );
+
+}
+
+menuBtn.addEventListener("click", () => {
+
+    const open = nav.classList.toggle("open");
+
+    menuBtn.setAttribute(
+        "aria-expanded",
+        String(open)
     );
 
 });
 
-nav.querySelectorAll("a").forEach(function(link) {
+document.querySelectorAll("nav a").forEach(link => {
 
     link.addEventListener("click", closeMenu);
 
 });
 
-// GÖRSELİ TAM EKRAN AÇMA
-
-const lightbox = document.getElementById("lightbox");
-const giftImage = document.getElementById("giftImage");
-const zoomButton = document.getElementById("zoomButton");
-const closeButton = document.getElementById("closeLightbox");
-
-let previousFocus = null;
-
-function openImage() {
-
-    previousFocus = document.activeElement;
-
-    lightbox.classList.add("active");
-    lightbox.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-
-    closeButton.focus();
-
-}
-
-function closeImage() {
-
-    lightbox.classList.remove("active");
-    lightbox.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-
-    if (previousFocus) {
-        previousFocus.focus();
-    }
-
-}
-
-giftImage.addEventListener("click", openImage);
-zoomButton.addEventListener("click", openImage);
-closeButton.addEventListener("click", closeImage);
-
-giftImage.addEventListener("keydown", function(event) {
-
-    if (event.key === "Enter" || event.key === " ") {
-
-        event.preventDefault();
-        openImage();
-
-    }
-
-});
-
-lightbox.addEventListener("click", function(event) {
-
-    if (event.target === lightbox) {
-        closeImage();
-    }
-
-});
-
-document.addEventListener("keydown", function(event) {
+document.addEventListener("keydown", event => {
 
     if (event.key === "Escape") {
 
         closeMenu();
 
-        if (lightbox.classList.contains("active")) {
-            closeImage();
-        }
-
-    }
-
-    if (
-        event.key === "Tab" &&
-        lightbox.classList.contains("active")
-    ) {
-
-        event.preventDefault();
-        closeButton.focus();
-
     }
 
 });
 
-// SAYFA İLERLEME ÇUBUĞU
+/* KAYDIRMA İLERLEME ÇUBUĞU */
+
+const progress = document.getElementById("progress");
 
 function updateProgress() {
 
-    const totalHeight =
+    const total =
         document.documentElement.scrollHeight -
         window.innerHeight;
 
-    const progress = totalHeight > 0
-        ? Math.min(100, Math.max(0,
-            window.scrollY / totalHeight * 100))
+    const percent = total > 0
+        ? window.scrollY / total * 100
         : 0;
 
-    document.getElementById("progress").style.width =
-        progress + "%";
+    progress.style.width =
+        Math.min(100, Math.max(0, percent)) + "%";
 
 }
 
@@ -2273,22 +3653,29 @@ window.addEventListener(
     { passive: true }
 );
 
-window.addEventListener("resize", updateProgress);
+window.addEventListener(
+    "resize",
+    updateProgress
+);
 
 updateProgress();
 
-// KAYDIRMA ANİMASYONLARI
+/* SAYFA ANİMASYONLARI */
 
 if ("IntersectionObserver" in window) {
 
-    const observer = new IntersectionObserver(
-        function(entries) {
+    document.documentElement.classList.add("js");
 
-            entries.forEach(function(entry) {
+    const observer = new IntersectionObserver(
+
+        entries => {
+
+            entries.forEach(entry => {
 
                 if (entry.isIntersecting) {
 
                     entry.target.classList.add("visible");
+
                     observer.unobserve(entry.target);
 
                 }
@@ -2296,22 +3683,21 @@ if ("IntersectionObserver" in window) {
             });
 
         },
-        { threshold: 0.05 }
+
+        { threshold: 0.01 }
+
     );
 
-    document.documentElement.classList.add("js");
+    document.querySelectorAll(".reveal")
+        .forEach(section => {
 
-    document.querySelectorAll(".reveal").forEach(
-        function(element) {
+            observer.observe(section);
 
-            observer.observe(element);
-
-        }
-    );
+        });
 
 }
 
-// OTOMATİK YIL
+/* OTOMATİK YIL */
 
 document.getElementById("year").textContent =
     new Date().getFullYear();
